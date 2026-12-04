@@ -11,8 +11,8 @@ use crate::SlideApp;
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 
-/// What Help > Check for Updates… answers in Nightly, which ArtCraft Launcher updates.
-pub(crate) const NIGHTLY_UPDATES: &str = "DeckCraft Nightly is updated by ArtCraft Launcher";
+/// What Help > Check for Updates… answers in Nightly, which ADD Launcher updates.
+pub(crate) const NIGHTLY_UPDATES: &str = "ADD Deck Nightly is updated by ADD Launcher";
 
 pub(crate) struct Runtime {
     updater: Updater,
@@ -131,7 +131,7 @@ mod tests {
 
     #[test]
     fn an_offered_release_opens_the_prompt() {
-        let mut app = SlideApp::new(deckcraft_engine::Session::new(), crate::Services::default());
+        let mut app = SlideApp::new(add_deck_engine::Session::new(), crate::Services::default());
         let ctx = egui::Context::default();
         crate::framework::install_headless(&ctx);
         assert!(!app.updates_rt.updater.prompt_open());
@@ -155,7 +155,7 @@ mod tests {
     /// An app whose updater keeps its outcome records under `root`, reads no launcher choice and
     /// asks no server, with the check at start turned on.
     fn app_with_records(root: &std::path::Path) -> SlideApp {
-        let mut app = SlideApp::new(deckcraft_engine::Session::new(), crate::Services::default());
+        let mut app = SlideApp::new(add_deck_engine::Session::new(), crate::Services::default());
         app.updates_rt.updater = Updater::new(&crate::UPDATE_APP, VERSION)
             .with_paths(craft_update::Paths::under(root))
             .with_pins_path(root.join("pins.json"))
@@ -164,11 +164,11 @@ mod tests {
         app
     }
 
-    /// Nightly is updated by ArtCraft Launcher: the stable feed, its cache and its records (all
+    /// Nightly is updated by ADD Launcher: the stable feed, its cache and its records (all
     /// under Stable's folders) stay untouched, and Help > Check for Updates… says so.
     #[test]
     fn a_nightly_launch_never_starts_the_stable_updater() {
-        let mut app = SlideApp::new(deckcraft_engine::Session::new(), crate::Services::default());
+        let mut app = SlideApp::new(add_deck_engine::Session::new(), crate::Services::default());
         assert!(app.updates_rt.stable_services, "the test binary is a stable launch");
         app.updates_rt.stable_services = false;
         assert_eq!(request_check(&mut app), Err(NIGHTLY_UPDATES.to_string()));
@@ -192,7 +192,7 @@ mod tests {
     }
 
     fn records_dir(name: &str) -> std::path::PathBuf {
-        let dir = std::env::temp_dir().join(format!("deckcraft-updates-{name}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("add-deck-updates-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         dir
     }

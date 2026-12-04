@@ -1,6 +1,6 @@
 //! The document window as the window's one canvas stop: Tab, real presses and its keys.
 
-use deckcraft_engine::Session;
+use add_deck_engine::Session;
 use egui::{Event, Id, Key, Modifiers, PointerButton, Role, vec2};
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable as _;
@@ -39,7 +39,7 @@ fn tab(h: &mut Harness<'_, SlideApp>) {
     press(h, Modifiers::NONE, Key::Tab);
 }
 
-fn selected(h: &Harness<'_, SlideApp>) -> Vec<deckcraft_model::ShapeId> {
+fn selected(h: &Harness<'_, SlideApp>) -> Vec<add_deck_model::ShapeId> {
     h.state().session.active().unwrap().selection.shapes.clone()
 }
 
@@ -188,7 +188,7 @@ fn the_focused_slide_takes_arrows_escape_typing_and_tab() {
     let mut h = harness();
     let left = |h: &Harness<'_, SlideApp>| {
         let st = h.state().session.active().unwrap();
-        deckcraft_engine::cmd::xfrm_of(&st.doc, &st.selection, &st.shapes()[0]).x
+        add_deck_engine::cmd::xfrm_of(&st.doc, &st.selection, &st.shapes()[0]).x
     };
     tab(&mut h);
     let x = left(&h);

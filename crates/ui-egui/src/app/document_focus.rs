@@ -57,7 +57,7 @@ impl SlideApp {
         self.editing_slide() && self.session.tab_has_work() && !self.overlay_open(ctx)
     }
 
-    /// Whether a dialog, DeckCraft's or a modal one of the framework's, the palette or the opening overlay is up.
+    /// Whether a dialog, ADD Deck's or a modal one of the framework's, the palette or the opening overlay is up.
     fn dialog_open(&self, ctx: &egui::Context) -> bool {
         self.dialog.as_ref().is_some_and(|d| d.modal())
             || self.palette.is_some()

@@ -1,12 +1,12 @@
-//! The craft-ui runtime, hosted from DeckCraft's own eframe `App` (craft-libs docs/craft-framework.md, section 2.2).
+//! The craft-ui runtime, hosted from ADD Deck's own eframe `App` (craft-libs docs/craft-framework.md, section 2.2).
 //! The desktop app calls [`install`] once, [`SlideApp::before_input`] in `raw_input_hook`, [`SlideApp::close_path`]
 //! last in `logic`, and [`before_ui`] first in `ui`; the browser build and tests install with [`install_headless`].
-//! `SlideApp::ui` runs the framework dialogs ([`SlideApp::framework_dialogs`]) after DeckCraft's own UI.
+//! `SlideApp::ui` runs the framework dialogs ([`SlideApp::framework_dialogs`]) after ADD Deck's own UI.
 //!
-//! The runtime takes Escape, Tab and the clipboard events for the whole window unless one of DeckCraft's own egui
+//! The runtime takes Escape, Tab and the clipboard events for the whole window unless one of ADD Deck's own egui
 //! widgets has the keyboard. The window's Escape is read with [`escape_pressed`] or [`take_window_cancel`]; the
 //! document window is declared to the runtime with [`host_canvas`] each pass that draws it, which keeps the edit chords
-//! and the clipboard events, and Tab while it has the focus and Tab has work, in egui's input for DeckCraft's own key
+//! and the clipboard events, and Tab while it has the focus and Tab has work, in egui's input for ADD Deck's own key
 //! routing (`SlideApp::keyboard`). That routing has the keyboard unless [`widget_has_keyboard`].
 
 use std::sync::Arc;
@@ -32,7 +32,7 @@ pub use craft_ui::shell::embed::before_ui;
 /// The scripts of the interface languages, for the font stack.
 static SCRIPTS: I18nScripts = I18nScripts;
 
-/// The runtime's first font stack: egui's bundled faces and no installed system fonts. DeckCraft's own definitions
+/// The runtime's first font stack: egui's bundled faces and no installed system fonts. ADD Deck's own definitions
 /// (`theme::install_fonts_with`, in the first UI pass) replace it before anything is drawn.
 fn ui_fonts() -> UiFonts<'static> {
     UiFonts::new(&SCRIPTS).system_fonts(SystemFonts::Off)
@@ -44,7 +44,7 @@ fn install_with(ctx: &egui::Context, shell: ShellInfo, windows: Arc<dyn WindowSy
 }
 
 /// Installs the runtime on the desktop window's context, once, before the first pass. `forced_x11` when the app
-/// opens its window through XWayland. DeckCraft draws its own title bar row (`ribbon::title_bar`) and gives the
+/// opens its window through XWayland. ADD Deck draws its own title bar row (`ribbon::title_bar`) and gives the
 /// runtime no frame decision, so the runtime takes no part of the window's move area or hit test.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn install(ctx: &egui::Context, forced_x11: bool) -> Result<(), String> {
@@ -60,11 +60,11 @@ pub fn install_headless(ctx: &egui::Context) {
     }
 }
 
-/// Who DeckCraft is to the framework's dialogs (the update dialogs show its name and icon).
+/// Who ADD Deck is to the framework's dialogs (the update dialogs show its name and icon).
 pub(crate) fn host() -> Arc<Host> {
     Arc::new(
-        Host::builder(AppInfo { id: "deckcraft", name: "DeckCraft", version: env!("CARGO_PKG_VERSION") })
-            .icon_png(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.deckcraft.png"))
+        Host::builder(AppInfo { id: "add-deck", name: "ADD Deck", version: env!("CARGO_PKG_VERSION") })
+            .icon_png(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/com.addindividualsolutions.add-deck.png"))
             .build(),
     )
 }
@@ -76,9 +76,9 @@ impl SlideApp {
         embed::before_input(ctx, |output| self.frame_input(output));
     }
 
-    /// The root values of this frame. DeckCraft registers no commands with the runtime and lets it toggle no chrome,
-    /// so the output carries nothing it acts on. The interface scale is DeckCraft's own (`UiState::ui_scale`, which
-    /// `ui_setup` applies), so the runtime's zoom and DeckCraft's agree.
+    /// The root values of this frame. ADD Deck registers no commands with the runtime and lets it toggle no chrome,
+    /// so the output carries nothing it acts on. The interface scale is ADD Deck's own (`UiState::ui_scale`, which
+    /// `ui_setup` applies), so the runtime's zoom and ADD Deck's agree.
     fn frame_input(&mut self, _output: FrameOutput) -> FrameInput {
         let mode = if self.ui.brightness == crate::theme::Brightness::Dark { craft_theme::Mode::Dark } else { craft_theme::Mode::Light };
         // The slide show and the canvas read Ctrl/Cmd+wheel themselves, so a smooth Ctrl+wheel stays a wheel event.
@@ -86,7 +86,7 @@ impl SlideApp {
         FrameInput::new(root).host(Arc::clone(&self.framework_host))
     }
 
-    /// The framework's part of `App::logic`, after DeckCraft's own: the root window's close path. With unsaved
+    /// The framework's part of `App::logic`, after ADD Deck's own: the root window's close path. With unsaved
     /// presentations the window stays open while the quit dialog asks; its answer closes the window again with
     /// `quit_confirmed` set.
     pub fn close_path(&mut self, ctx: &egui::Context) {
@@ -104,7 +104,7 @@ impl SlideApp {
 }
 
 /// Alt+1 to Alt+9, the Quick Access Toolbar's positions on Windows and Linux (`menus::ui_shortcut`). Claimed, so
-/// the runtime's Alt+numpad code entry leaves them to DeckCraft's shortcuts.
+/// the runtime's Alt+numpad code entry leaves them to ADD Deck's shortcuts.
 const QUICK_ACCESS_KEYS: [Chord; 9] = [
     Chord::new(Mods::ALT, Key::Num1),
     Chord::new(Mods::ALT, Key::Num2),
@@ -117,18 +117,18 @@ const QUICK_ACCESS_KEYS: [Chord; 9] = [
     Chord::new(Mods::ALT, Key::Num9),
 ];
 
-/// The keys DeckCraft's document window keeps while it has the focus or is the window's key target: every clipboard
+/// The keys ADD Deck's document window keeps while it has the focus or is the window's key target: every clipboard
 /// event and edit chord, and the Quick Access Toolbar's Alt+digits, which `SlideApp::keyboard` routes itself.
 const DOCUMENT_KEYS: KeyUse = KeyUse::CANVAS.with_edits(EditSet::ALL).with_claims(&QUICK_ACCESS_KEYS);
 
 /// The document window's widget: the slide canvas, the slide sorter or the notes page, whichever the view draws.
 pub(crate) fn document_id() -> egui::Id {
-    egui::Id::unique("deckcraft_document")
+    egui::Id::unique("add_deck_document")
 }
 
-/// Declares DeckCraft's document window, drawn in this pass, as the window's canvas. With nothing focused it is the
+/// Declares ADD Deck's document window, drawn in this pass, as the window's canvas. With nothing focused it is the
 /// window's key target: the edit chords, the clipboard events and the claimed Alt+digits stay in egui's input for
-/// DeckCraft. Tab and Shift+Tab stop at it; with `keeps_tab` the focused document keeps them in egui's input, else they
+/// ADD Deck. Tab and Shift+Tab stop at it; with `keeps_tab` the focused document keeps them in egui's input, else they
 /// move on from it.
 pub(crate) fn host_canvas(ctx: &egui::Context, keeps_tab: bool) {
     let keys = if keeps_tab { DOCUMENT_KEYS.with_keep(KeepKeys::Tab) } else { DOCUMENT_KEYS };
@@ -141,7 +141,7 @@ pub(crate) fn focus_document(ctx: &egui::Context) {
 }
 
 /// The widget that has the keyboard, the document window left out: a focused document leaves the keyboard to
-/// DeckCraft's own key routing, as with nothing focused.
+/// ADD Deck's own key routing, as with nothing focused.
 pub(crate) fn focused_widget(ctx: &egui::Context) -> Option<egui::Id> {
     ctx.memory(|m| m.focused()).filter(|id| *id != document_id())
 }
@@ -151,7 +151,7 @@ pub(crate) fn widget_has_keyboard(ctx: &egui::Context) -> bool {
     focused_widget(ctx).is_some()
 }
 
-/// Whether Escape was pressed in this pass: from egui while one of DeckCraft's own widgets or popups has the keyboard,
+/// Whether Escape was pressed in this pass: from egui while one of ADD Deck's own widgets or popups has the keyboard,
 /// otherwise the window's cancel, which the runtime routes to no component. Leaves it for later readers.
 pub(crate) fn escape_pressed(ctx: &egui::Context) -> bool {
     ctx.input(|i| i.key_pressed(egui::Key::Escape)) || window_escape(ctx)

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=ADD Deck
+GenericName=Presentation
+Comment=Create and present slide decks
+Exec=add-deck %F
+TryExec=add-deck
+Icon=com.addindividualsolutions.add-deck
+Terminal=false
+StartupNotify=true
+StartupWMClass=com.addindividualsolutions.add-deck
+Categories=Office;Presentation;
+MimeType=application/x-deckcraft;application/vnd.openxmlformats-officedocument.presentationml.presentation;application/vnd.openxmlformats-officedocument.presentationml.template;application/vnd.openxmlformats-officedocument.presentationml.slideshow;application/vnd.ms-powerpoint;
+Keywords=presentation;slides;slide show;deck;pptx;keynote;powerpoint;

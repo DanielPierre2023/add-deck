@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <?ifndef HasCraftFontLicences ?>
+  <?define HasCraftFontLicences=0 ?>
+  <?endif?>
+  <Package Name="ADD Deck" Manufacturer="ADD Individual Solutions Ltd" Version="$(var.Version)" UpgradeCode="724DCE65-9AA4-48B3-B6A9-ED5FB2EFF509" Scope="perUserOrMachine" Compressed="yes" Language="1033">
+    <SummaryInformation Description="ADD Deck presentations and slide shows" Manufacturer="ADD Individual Solutions Ltd" />
+    <?include $(sys.SOURCEFILEDIR)install-policy.wxi?>
+    <!-- Same-version upgrades let successive pre-releases of one X.Y.Z replace each other
+         (MSI versions are numeric, so 1.2.3-rc.1 and 1.2.3-rc.2 are both 1.2.3). -->
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of ADD Deck is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="AddDeckIcon.ico" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="AddDeckIcon.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/DanielPierre2023/add-deck" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/DanielPierre2023/add-deck" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/DanielPierre2023/add-deck/issues" />
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="CraftSuiteFolder" Name="ADD">
+        <Directory Id="INSTALLFOLDER" Name="ADD Deck" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="Main" Title="ADD Deck" Level="1">
+      <?if $(var.HasCraftFontLicences) = 1 ?>
+      <ComponentGroupRef Id="CraftFontLicences" />
+      <?endif?>
+      <ComponentGroupRef Id="AddDeckFiles" />
+    </Feature>
+  <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+    <UI>
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="InstallDirDlg" Order="2" Condition="NOT Installed" />
+      <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="2" Condition="NOT Installed" />
+    </UI>
+  </Package>
+
+  <Fragment>
+    <?if $(var.HasCraftFontLicences) = 1 ?>
+    <ComponentGroup Id="CraftFontLicences" Directory="INSTALLFOLDER">
+      <Files Include="$(var.DocsDir)\**" />
+    </ComponentGroup>
+    <?endif?>
+    <ComponentGroup Id="AddDeckFiles" Directory="INSTALLFOLDER">
+      <Component Id="AddDeckApp" Guid="A36067F9-DE37-498B-82D8-66DE244E329D">
+        <File Id="AddDeckNotice" Source="$(var.BinDir)\NOTICE" KeyPath="no" />
+        <File Id="AddDeckExe" Source="$(var.BinDir)\add-deck.exe" KeyPath="yes">
+          <!-- No Icon here, so the shortcut shows the icon embedded in add-deck.exe (build.rs). An
+               MSI Icon is cached under %APPDATA%\Microsoft\Installer\{ProductCode}\, and every
+               update is a major upgrade with a new ProductCode that deletes the old folder. A
+               taskbar pin is a copy of this shortcut that the update never touches, so it kept
+               pointing at the deleted file and lost its icon (#1114). The exe's path survives
+               updates; the shortcut is not advertised, so it targets that path and its icon is the
+               exe's own. The Icon above stays for ARPPRODUCTICON (Apps and features). -->
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="ADD Deck" Description="ADD Deck presentations and slide shows" WorkingDirectory="INSTALLFOLDER" Advertise="no" />
+        </File>
+
+        <!-- .deckcraft: ADD Deck's own format. -->
+        <ProgId Id="AddDeck.Presentation" Description="ADD Deck Presentation" Icon="AddDeckExe" IconIndex="0">
+          <Extension Id="deckcraft" ContentType="application/x-deckcraft">
+            <Verb Id="open" Command="Open" TargetFile="AddDeckExe" Argument="&quot;%1&quot;" />
+          </Extension>
+        </ProgId>
+
+        <!-- "Open with" for PowerPoint formats, without becoming the default. -->
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-deck.exe" Name="FriendlyAppName" Value="ADD Deck" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-deck.exe\shell\open\command" Value="&quot;[#AddDeckExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-deck.exe\SupportedTypes" Name=".deckcraft" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-deck.exe\SupportedTypes" Name=".pptx" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-deck.exe\SupportedTypes" Name=".potx" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-deck.exe\SupportedTypes" Name=".ppsx" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-deck.exe\SupportedTypes" Name=".ppt" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-deck.exe\SupportedTypes" Name=".pot" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-deck.exe\SupportedTypes" Name=".pps" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.pptx\OpenWithProgids" Name="AddDeck.Presentation" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.potx\OpenWithProgids" Name="AddDeck.Presentation" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.ppsx\OpenWithProgids" Name="AddDeck.Presentation" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.ppt\OpenWithProgids" Name="AddDeck.Presentation" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.pot\OpenWithProgids" Name="AddDeck.Presentation" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.pps\OpenWithProgids" Name="AddDeck.Presentation" Value="" Type="string" />
+
+        <RegistryValue Root="HKMU" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\add-deck.exe" Value="[#AddDeckExe]" Type="string" />
+      <RegistryValue Root="HKMU" Key="Software\ADD Deck" Name="InstallDir" Value="[INSTALLFOLDER]" Type="string" />
+      </Component>
+
+      <Component Id="AddDeckCli">
+        <File Id="AddDeckCliExe" Source="$(var.BinDir)\add-deck-cli.exe" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

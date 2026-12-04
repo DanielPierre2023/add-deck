@@ -30,7 +30,7 @@ impl Class {
     }
 }
 
-/// The layering table. Names are package names without the `deckcraft-`
+/// The layering table. Names are package names without the `add-deck-`
 /// prefix.
 pub const TABLE: &[(&str, Class)] = &[
     ("geom", Class::Layer(0)),
@@ -52,7 +52,7 @@ pub const TABLE: &[(&str, Class)] = &[
     ("mcp", Class::Layer(6)),
     ("testkit", Class::Testkit),
     // L7 apps and tooling
-    ("deckcraft", Class::Exempt),
+    ("add-deck", Class::Exempt),
     ("cli", Class::Exempt),
     ("web", Class::Exempt),
     ("xtask", Class::Exempt),
@@ -81,7 +81,7 @@ pub const UI_CRATES: &[&str] = &["egui", "eframe", "winit", "egui_kittest", "rfd
 pub const UI_MIN_LAYER: u8 = 6;
 
 pub fn short_name(pkg: &str) -> &str {
-    pkg.strip_prefix("deckcraft-").unwrap_or(pkg)
+    pkg.strip_prefix("add-deck-").unwrap_or(pkg)
 }
 
 pub fn classify(pkg: &str) -> Option<Class> {
@@ -139,7 +139,7 @@ impl std::fmt::Display for Violation {
                 write!(f, "{krate}: standalone crate must not depend on workspace crate {dep}")
             }
             Violation::TestkitAsNormalDep { krate } => {
-                write!(f, "{krate}: deckcraft-testkit may only be a dev-dependency")
+                write!(f, "{krate}: add-deck-testkit may only be a dev-dependency")
             }
             Violation::UiBelowL6 { krate, dep, layer } => {
                 write!(f, "{krate} (L{layer}) depends on UI crate `{dep}`; UI toolkits are only allowed in L6+")
@@ -248,75 +248,75 @@ mod tests {
     #[test]
     fn clean_downward_graph_passes() {
         let g = [
-            c("deckcraft-geom", &[("kurbo", Normal, false)]),
-            c("deckcraft-model", &[("deckcraft-geom", Normal, true)]),
-            c("deckcraft-engine", &[("deckcraft-model", Normal, true), ("deckcraft-testkit", Dev, true)]),
-            c("deckcraft-ui-egui", &[("deckcraft-engine", Normal, true), ("egui", Normal, false)]),
-            c("deckcraft-cli", &[("deckcraft-ui-egui", Normal, true)]),
+            c("add-deck-geom", &[("kurbo", Normal, false)]),
+            c("add-deck-model", &[("add-deck-geom", Normal, true)]),
+            c("add-deck-engine", &[("add-deck-model", Normal, true), ("add-deck-testkit", Dev, true)]),
+            c("add-deck-ui-egui", &[("add-deck-engine", Normal, true), ("egui", Normal, false)]),
+            c("add-deck-cli", &[("add-deck-ui-egui", Normal, true)]),
         ];
         assert!(check(&g).is_empty(), "{:?}", check(&g));
     }
 
     #[test]
     fn upward_dependency_flagged() {
-        let v = check(&[c("deckcraft-model", &[("deckcraft-engine", Normal, true)])]);
+        let v = check(&[c("add-deck-model", &[("add-deck-engine", Normal, true)])]);
         assert!(matches!(v[..], [Violation::Upward { from: 1, to: 5, .. }]));
     }
 
     #[test]
     fn sideways_dependency_flagged() {
-        let v = check(&[c("deckcraft-text", &[("deckcraft-anim", Normal, true)])]);
+        let v = check(&[c("add-deck-text", &[("add-deck-anim", Normal, true)])]);
         assert!(matches!(v[..], [Violation::Upward { from: 2, to: 2, .. }]));
     }
 
     #[test]
     fn l0_foundations_are_independent() {
-        let v = check(&[c("deckcraft-geom", &[("deckcraft-color", Normal, true)])]);
+        let v = check(&[c("add-deck-geom", &[("add-deck-color", Normal, true)])]);
         assert!(matches!(v[..], [Violation::Upward { from: 0, to: 0, .. }]));
     }
 
     #[test]
     fn self_dev_dependency_ignored() {
-        assert!(check(&[c("deckcraft-model", &[("deckcraft-model", Dev, true)])]).is_empty());
+        assert!(check(&[c("add-deck-model", &[("add-deck-model", Dev, true)])]).is_empty());
     }
 
     #[test]
     fn upward_dev_dependency_flagged() {
-        let v = check(&[c("deckcraft-geom", &[("deckcraft-model", Dev, true)])]);
+        let v = check(&[c("add-deck-geom", &[("add-deck-model", Dev, true)])]);
         assert!(matches!(v[..], [Violation::Upward { kind: Dev, .. }]));
     }
 
     #[test]
     fn ui_crates_below_l6_flagged() {
         for dep in ["egui", "eframe", "winit", "egui_kittest", "rfd", "bevy_ecs", "bevy"] {
-            let v = check(&[c("deckcraft-engine", &[(dep, Normal, false)])]);
+            let v = check(&[c("add-deck-engine", &[(dep, Normal, false)])]);
             assert!(matches!(v[..], [Violation::UiBelowL6 { layer: 5, .. }]), "{dep}");
         }
-        assert!(check(&[c("deckcraft-engine", &[("egui_extras_not", Normal, false)])]).is_empty());
-        assert!(check(&[c("deckcraft-mcp", &[("winit", Normal, false)])]).is_empty());
+        assert!(check(&[c("add-deck-engine", &[("egui_extras_not", Normal, false)])]).is_empty());
+        assert!(check(&[c("add-deck-mcp", &[("winit", Normal, false)])]).is_empty());
     }
 
     #[test]
     fn unregistered_crate_is_error() {
-        let v = check(&[c("deckcraft-mystery", &[])]);
-        assert!(matches!(&v[..], [Violation::Unregistered { krate }] if krate == "deckcraft-mystery"));
+        let v = check(&[c("add-deck-mystery", &[])]);
+        assert!(matches!(&v[..], [Violation::Unregistered { krate }] if krate == "add-deck-mystery"));
         assert!(v[0].to_string().contains("register"));
     }
 
     #[test]
     fn testkit_only_as_dev_dependency() {
-        let v = check(&[c("deckcraft-render", &[("deckcraft-testkit", Normal, true)])]);
+        let v = check(&[c("add-deck-render", &[("add-deck-testkit", Normal, true)])]);
         assert!(matches!(v[..], [Violation::TestkitAsNormalDep { .. }]));
-        assert!(check(&[c("deckcraft-render", &[("deckcraft-testkit", Dev, true)])]).is_empty());
+        assert!(check(&[c("add-deck-render", &[("add-deck-testkit", Dev, true)])]).is_empty());
         // testkit itself may use anything up to L5 but not L6 crates.
-        assert!(check(&[c("deckcraft-testkit", &[("deckcraft-engine", Normal, true)])]).is_empty());
-        assert!(!check(&[c("deckcraft-testkit", &[("deckcraft-ui-egui", Normal, true)])]).is_empty());
+        assert!(check(&[c("add-deck-testkit", &[("add-deck-engine", Normal, true)])]).is_empty());
+        assert!(!check(&[c("add-deck-testkit", &[("add-deck-ui-egui", Normal, true)])]).is_empty());
     }
 
     #[test]
     fn apps_and_xtask_exempt() {
-        for app in ["deckcraft", "deckcraft-cli", "deckcraft-web", "xtask"] {
-            assert!(check(&[c(app, &[("egui", Normal, false), ("deckcraft-ui-egui", Normal, true)])]).is_empty());
+        for app in ["add-deck", "add-deck-cli", "add-deck-web", "xtask"] {
+            assert!(check(&[c(app, &[("egui", Normal, false), ("add-deck-ui-egui", Normal, true)])]).is_empty());
         }
     }
 
@@ -324,17 +324,17 @@ mod tests {
     fn metadata_parsing() {
         let meta: Value = serde_json::from_str(
             r#"{"packages":[
-                {"name":"deckcraft-model","dependencies":[
-                    {"name":"deckcraft-geom","kind":null,"path":"/x/crates/geom"},
+                {"name":"add-deck-model","dependencies":[
+                    {"name":"add-deck-geom","kind":null,"path":"/x/crates/geom"},
                     {"name":"serde","kind":null},
                     {"name":"proptest","kind":"dev"}]},
-                {"name":"deckcraft-geom","dependencies":[]}
+                {"name":"add-deck-geom","dependencies":[]}
             ]}"#,
         )
         .unwrap();
         let g = from_metadata(&meta).unwrap();
         assert_eq!(g.len(), 2);
-        let doc = g.iter().find(|c| c.name == "deckcraft-model").unwrap();
+        let doc = g.iter().find(|c| c.name == "add-deck-model").unwrap();
         assert!(doc.deps[0].workspace && !doc.deps[1].workspace);
         assert_eq!(doc.deps[2].kind, Dev);
         assert!(check(&g).is_empty());

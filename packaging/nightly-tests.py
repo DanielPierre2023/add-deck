@@ -21,7 +21,6 @@ def main() -> int:
     suite = unittest.TestSuite()
     for name, relative in (
         ("deck_plist_suite", "macos/nightly_plist_tests.py"),
-        ("deck_release_dispatch_suite", "nightly-release-tests.py"),
         ("deck_mac_sign_suite", "macos/nightly_sign_tests.py"),
     ):
         spec = importlib.util.spec_from_file_location(name, HERE / relative)

@@ -19,11 +19,11 @@ pub(super) fn slide_dim_points(d: &Dialog, key: &str, ppu: f64, default: f64) ->
 }
 
 /// The unit's abbreviation in a field label, "Width (cm):".
-pub(super) fn unit_abbr(unit: deckcraft_geom::Unit) -> &'static str {
+pub(super) fn unit_abbr(unit: add_deck_geom::Unit) -> &'static str {
     match unit {
-        deckcraft_geom::Unit::Inches => "in",
-        deckcraft_geom::Unit::Centimeters => "cm",
-        deckcraft_geom::Unit::Points => "pt",
-        deckcraft_geom::Unit::Pixels => "px",
+        add_deck_geom::Unit::Inches => "in",
+        add_deck_geom::Unit::Centimeters => "cm",
+        add_deck_geom::Unit::Points => "pt",
+        add_deck_geom::Unit::Pixels => "px",
     }
 }

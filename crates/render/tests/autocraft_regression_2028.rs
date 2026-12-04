@@ -1,8 +1,8 @@
-use deckcraft_color::Rgba;
-use deckcraft_model::chart::ChartType;
-use deckcraft_model::style::{ColorRef, Fill};
-use deckcraft_model::{Chart, Presentation, Shape, ShapeId, ShapeKind, Xfrm};
-use deckcraft_render::{RenderOpts, render_slide};
+use add_deck_color::Rgba;
+use add_deck_model::chart::ChartType;
+use add_deck_model::style::{ColorRef, Fill};
+use add_deck_model::{Chart, Presentation, Shape, ShapeId, ShapeKind, Xfrm};
+use add_deck_render::{RenderOpts, render_slide};
 
 #[test]
 fn pie_legend_keys_take_the_point_colours() {

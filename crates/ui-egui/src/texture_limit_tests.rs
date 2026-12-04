@@ -6,7 +6,7 @@
 use serde_json::json;
 
 use crate::{Services, SlideApp};
-use deckcraft_engine::Session;
+use add_deck_engine::Session;
 
 fn harness(session: Session, size: egui::Vec2) -> egui_kittest::Harness<'static, SlideApp> {
     egui_kittest::Harness::builder().with_context_setup(crate::framework::install_headless).with_size(size).build_ui_state(
