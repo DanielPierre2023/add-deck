@@ -19,6 +19,7 @@ artwork. The ribbon and menu icons stay original drawings.
 
 | Asset | Author | Source | Licence | Used for |
 |---|---|---|---|---|
+| `assets/app-icon/README.md` | ADD Individual Solutions Ltd | original work: the app icon's documentation | MIT OR Apache-2.0 | Describes the ADD brand mark and its renders |
 | `assets/app-icon/add-deck.svg` | ADD Individual Solutions Ltd | original work: the ADD brand mark (navy tile, white "ADD", gold bar) with the DECK label, letters drawn from Fraunces ExtraBold outlines (SIL OFL 1.1, allows glyphs in logos and icons; no font bundled). The ADD name and mark are ADD Individual Solutions Ltd's | MIT OR Apache-2.0 | App icon source |
 | `assets/app-icon/add-deck-small.svg` | ADD Individual Solutions Ltd | original work: the same ADD brand mark without a label, for 16–24 px | MIT OR Apache-2.0 | Small app icon source |
 | `assets/app-icon/add-deck-1024.png` | ADD Individual Solutions Ltd | rendered from `add-deck.svg` by `packaging/icons.sh` (resvg) | MIT OR Apache-2.0 | App icon master render |

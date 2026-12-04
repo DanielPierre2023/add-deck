@@ -81,7 +81,7 @@ mac_nightly_check_bundle() {
   entries="$(ls -A "$payload")"
   [[ "$entries" == "$MAC_NIGHTLY_APP" && -d "$app" && ! -L "$app" ]] || mac_nightly_die "the archive must hold exactly $MAC_NIGHTLY_APP"
   [[ -z "$(find "$payload" ! -type f ! -type d -print -quit)" ]] || mac_nightly_die 'the bundle contains links or special files'
-  [[ "$(ls -A "$app/Contents/MacOS")" == ADD Deck ]] || mac_nightly_die 'Contents/MacOS must hold only the ADD Deck GUI (no CLI)'
+  [[ "$(ls -A "$app/Contents/MacOS")" == 'ADD Deck' ]] || mac_nightly_die 'Contents/MacOS must hold only the ADD Deck GUI (no CLI)'
   [[ -f "$app/Contents/MacOS/ADD Deck" && -x "$app/Contents/MacOS/ADD Deck" ]] || mac_nightly_die 'missing executable GUI'
   [[ "$(lipo -archs "$app/Contents/MacOS/ADD Deck")" == arm64 ]] || mac_nightly_die 'the GUI must be thin arm64'
   plist="$app/Contents/Info.plist"
@@ -89,7 +89,7 @@ mac_nightly_check_bundle() {
     value="$(plutil -extract "$key" raw -o - "$plist")" || mac_nightly_die "Info.plist has no $key"
     case "$key" in
       CFBundleIdentifier) [[ "$value" == "$MAC_NIGHTLY_ID" ]] ;;
-      CFBundleExecutable) [[ "$value" == ADD Deck ]] ;;
+      CFBundleExecutable) [[ "$value" == 'ADD Deck' ]] ;;
       AddDeckVersion) [[ "$value" == "$version" ]] ;;
     esac || mac_nightly_die "Info.plist $key is not the prepared Nightly identity"
   done
