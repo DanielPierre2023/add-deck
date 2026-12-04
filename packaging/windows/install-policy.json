@@ -1,80 +1,80 @@
 {
-  "id": "deckcraft",
-  "name": "DeckCraft",
+  "id": "add-deck",
+  "name": "ADD Deck",
   "upgradeCode": "6F9C69E7-7825-40D2-BF26-C274DA676425",
   "sources": [
-    "deckcraft.wxs"
+    "add-deck.wxs"
   ],
-  "icon": "assets/app-icon/deckcraft.ico",
+  "icon": "assets/app-icon/add-deck.ico",
   "localization": [],
   "extensions": [
     "UI"
   ],
   "payloads": [
     "NOTICE",
-    "deckcraft-cli.exe",
-    "deckcraft.exe"
+    "add-deck-cli.exe",
+    "add-deck.exe"
   ],
   "registry": [
     [
       "-1",
-      "Software\\Classes\\Applications\\deckcraft.exe",
+      "Software\\Classes\\Applications\\add-deck.exe",
       "FriendlyAppName",
-      "DeckCraft"
+      "ADD Deck"
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\deckcraft.exe\\shell\\open\\command",
+      "Software\\Classes\\Applications\\add-deck.exe\\shell\\open\\command",
       "",
-      "\"[#DeckcraftExe]\" \"%1\""
+      "\"[#AddDeckExe]\" \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\deckcraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\add-deck.exe\\SupportedTypes",
       ".deckcraft",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\deckcraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\add-deck.exe\\SupportedTypes",
       ".pptx",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\deckcraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\add-deck.exe\\SupportedTypes",
       ".potx",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\deckcraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\add-deck.exe\\SupportedTypes",
       ".ppsx",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.pptx\\OpenWithProgids",
-      "DeckCraft.Presentation",
+      "AddDeck.Presentation",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.potx\\OpenWithProgids",
-      "DeckCraft.Presentation",
+      "AddDeck.Presentation",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.ppsx\\OpenWithProgids",
-      "DeckCraft.Presentation",
+      "AddDeck.Presentation",
       ""
     ],
     [
       "-1",
-      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\deckcraft.exe",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\add-deck.exe",
       "",
-      "[#DeckcraftExe]"
+      "[#AddDeckExe]"
     ]
   ],
   "mode": "dualScope"

@@ -1,8 +1,8 @@
-//! The app id every DeckCraft OS window carries, so docks show the DeckCraft icon on them and
+//! The app id every ADD Deck OS window carries, so docks show the ADD Deck icon on them and
 //! Wayland compositors' window rules can match them.
 
 /// Matches the `.desktop` file and hicolor icon name, so Wayland docks pick up the icon.
-pub const APP_ID: &str = "ai.storyteller.deckcraft";
+pub const APP_ID: &str = "com.addindividualsolutions.add-deck";
 
 /// Immutable startup identity. The desktop selects it before any UI service is created.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -31,7 +31,7 @@ pub fn identity() -> LaunchIdentity {
 pub const fn id_for(identity: LaunchIdentity) -> &'static str {
     match identity {
         LaunchIdentity::Stable => APP_ID,
-        LaunchIdentity::NightlyV1 => "ai.storyteller.deckcraft.nightly-v1",
+        LaunchIdentity::NightlyV1 => "com.addindividualsolutions.add-deck.nightly-v1",
     }
 }
 
@@ -41,8 +41,8 @@ pub fn app_id() -> &'static str {
 
 pub const fn name_for(identity: LaunchIdentity) -> &'static str {
     match identity {
-        LaunchIdentity::Stable => "DeckCraft",
-        LaunchIdentity::NightlyV1 => "DeckCraft Nightly",
+        LaunchIdentity::Stable => "ADD Deck",
+        LaunchIdentity::NightlyV1 => "ADD Deck Nightly",
     }
 }
 
@@ -72,8 +72,8 @@ mod tests {
     fn nightly_identity_is_distinct_and_never_enables_stable_services() {
         assert_eq!(id_for(LaunchIdentity::Stable), APP_ID);
         assert_ne!(id_for(LaunchIdentity::NightlyV1), APP_ID);
-        assert_eq!(id_for(LaunchIdentity::NightlyV1), "ai.storyteller.deckcraft.nightly-v1");
-        assert_eq!(name_for(LaunchIdentity::NightlyV1), "DeckCraft Nightly");
+        assert_eq!(id_for(LaunchIdentity::NightlyV1), "com.addindividualsolutions.add-deck.nightly-v1");
+        assert_eq!(name_for(LaunchIdentity::NightlyV1), "ADD Deck Nightly");
         assert!(stable_services_for(LaunchIdentity::Stable));
         assert!(!stable_services_for(LaunchIdentity::NightlyV1));
     }

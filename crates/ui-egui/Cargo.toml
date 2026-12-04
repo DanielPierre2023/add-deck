@@ -1,23 +1,23 @@
 [package]
-name = "deckcraft-ui-egui"
+name = "add-deck-ui-egui"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "DeckCraft egui frontend (PowerPoint-style UI); swappable — nothing below depends on it"
+description = "ADD Deck egui frontend (PowerPoint-style UI); swappable — nothing below depends on it"
 
 [lints]
 workspace = true
 
 [dependencies]
-deckcraft-geom = { workspace = true }
-deckcraft-color = { workspace = true }
-deckcraft-model = { workspace = true }
-deckcraft-fonts = { workspace = true }
-deckcraft-text = { workspace = true }
-deckcraft-render = { workspace = true }
-deckcraft-anim = { workspace = true }
-deckcraft-engine = { workspace = true }
-deckcraft-media = { workspace = true }
+add-deck-geom = { workspace = true }
+add-deck-color = { workspace = true }
+add-deck-model = { workspace = true }
+add-deck-fonts = { workspace = true }
+add-deck-text = { workspace = true }
+add-deck-render = { workspace = true }
+add-deck-anim = { workspace = true }
+add-deck-engine = { workspace = true }
+add-deck-media = { workspace = true }
 egui = { workspace = true, features = ["default_fonts", "monochrome_emoji_fonts"] }
 egui_extras = { workspace = true }
 craft-ui = { workspace = true }

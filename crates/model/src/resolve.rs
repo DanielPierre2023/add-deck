@@ -1,8 +1,8 @@
 //! Inheritance: effective position, fill, line, body and text properties of a shape, following
 //! slide → layout placeholder → master placeholder → master text styles → theme.
 
-use deckcraft_color::{ColorScheme, Rgba, SchemeSlot};
-use deckcraft_geom::Xfrm;
+use add_deck_color::{ColorScheme, Rgba, SchemeSlot};
+use add_deck_geom::Xfrm;
 
 use crate::style::{ColorRef, Effects, Fill, Line, ShapeStyle};
 use crate::text::{Anchor, AutoFit, BodyProps, LevelStyle, ListStyle, ParaProps, RunProps};

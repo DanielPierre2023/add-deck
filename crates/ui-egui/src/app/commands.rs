@@ -227,7 +227,7 @@ impl SlideApp {
             }
             "app.about" => self.dialog = Some(dialogs::Dialog::new("about")),
             "app.checkUpdates" => {
-                // Nightly is updated by ArtCraft Launcher; its stable updater must stay idle.
+                // Nightly is updated by ADD Launcher; its stable updater must stay idle.
                 #[cfg(not(target_arch = "wasm32"))]
                 updates_ui::request_check(self)?;
                 #[cfg(target_arch = "wasm32")]
@@ -284,7 +284,7 @@ impl SlideApp {
                 self.dialog = Some(dialogs::Dialog::new(d));
             }
             "app.links" => {
-                use deckcraft_engine::links::{APP_PAGE, APPS, DISCORD, GITHUB, WEBSITE};
+                use add_deck_engine::links::{APP_PAGE, APPS, DISCORD, GITHUB, WEBSITE};
                 return Ok(json!({"discord": DISCORD, "website": WEBSITE, "apps": APPS, "appPage": APP_PAGE, "github": GITHUB}));
             }
             _ => return Err(format!("unknown UI command `{id}`")),

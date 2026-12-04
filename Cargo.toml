@@ -1,14 +1,14 @@
 [workspace]
 resolver = "3"
 members = ["crates/*", "apps/*", "xtask"]
-default-members = ["crates/*", "apps/deckcraft", "apps/deckcraft-cli"]
+default-members = ["crates/*", "apps/add-deck", "apps/add-deck-cli"]
 
 [workspace.package]
 version = "0.19.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.95"
-repository = "https://github.com/storytold/deckcraft"
+repository = "https://github.com/DanielPierre2023/add-deck"
 
 [workspace.dependencies]
 # OPC part-name primitives and package reader/writer.
@@ -24,21 +24,21 @@ craft-pptx = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a
 # Shared MCP stdio framing and protocol constants (craft-libs#778).
 craft-mcp-server = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", version = "0.1.0" }
 # internal
-deckcraft-geom = { path = "crates/geom" }
-deckcraft-color = { path = "crates/color" }
-deckcraft-model = { path = "crates/model" }
-deckcraft-fonts = { path = "crates/fonts" }
-deckcraft-text = { path = "crates/text" }
-deckcraft-render = { path = "crates/render" }
-deckcraft-pdf = { path = "crates/pdf" }
-deckcraft-pptx = { path = "crates/pptx" }
-deckcraft-ppt = { path = "crates/ppt" }
-deckcraft-format = { path = "crates/format" }
-deckcraft-anim = { path = "crates/anim" }
-deckcraft-engine = { path = "crates/engine" }
-deckcraft-mcp = { path = "crates/mcp" }
-deckcraft-ui-egui = { path = "crates/ui-egui" }
-deckcraft-media = { path = "crates/media" }
+add-deck-geom = { path = "crates/geom" }
+add-deck-color = { path = "crates/color" }
+add-deck-model = { path = "crates/model" }
+add-deck-fonts = { path = "crates/fonts" }
+add-deck-text = { path = "crates/text" }
+add-deck-render = { path = "crates/render" }
+add-deck-pdf = { path = "crates/pdf" }
+add-deck-pptx = { path = "crates/pptx" }
+add-deck-ppt = { path = "crates/ppt" }
+add-deck-format = { path = "crates/format" }
+add-deck-anim = { path = "crates/anim" }
+add-deck-engine = { path = "crates/engine" }
+add-deck-mcp = { path = "crates/mcp" }
+add-deck-ui-egui = { path = "crates/ui-egui" }
+add-deck-media = { path = "crates/media" }
 
 # foundation
 kurbo = { version = "0.13", features = ["serde"] }

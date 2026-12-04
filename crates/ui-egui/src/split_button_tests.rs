@@ -2,8 +2,8 @@
 //! half, while Group and Rotate keep a real main action beside their options arrow.
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
-use deckcraft_engine::Session;
-use deckcraft_model::ShapeId;
+use add_deck_engine::Session;
+use add_deck_model::ShapeId;
 use egui::accesskit::Role;
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
