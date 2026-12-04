@@ -30,7 +30,13 @@ pub fn about(_app: &mut SlideApp, ui: &mut Ui) {
         ui.hyperlink_to("https://github.com/DanielPierre2023/add-deck", add_deck_engine::links::APP_PAGE);
         ui.hyperlink_to("Report a problem", add_deck_engine::links::ISSUES);
         ui.add_space(6.0);
-        ui.label(egui::RichText::new("MIT OR Apache-2.0 · © 2026 ArtCraft Team and the DeckCraft contributors · Modifications © 2026 ADD Individual Solutions Ltd").size(11.0).color(t.text_faint));
+        ui.label(
+            egui::RichText::new(
+                "MIT OR Apache-2.0 · © 2026 ArtCraft Team and the DeckCraft contributors · Modifications © 2026 ADD Individual Solutions Ltd",
+            )
+            .size(11.0)
+            .color(t.text_faint),
+        );
     });
 }
 

@@ -15,7 +15,7 @@
     <Property Id="ARPPRODUCTICON" Value="AddDeckIcon.ico" />
     <Property Id="ARPURLINFOABOUT" Value="https://github.com/DanielPierre2023/add-deck" />
     <Property Id="ARPURLUPDATEINFO" Value="https://github.com/DanielPierre2023/add-deck" />
-    <Property Id="ARPHELPLINK" Value="https://discord.gg/artcraft" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/DanielPierre2023/add-deck/issues" />
 
     <StandardDirectory Id="ProgramFiles6432Folder">
       <Directory Id="CraftSuiteFolder" Name="ADD">
