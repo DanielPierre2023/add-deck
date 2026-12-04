@@ -98,8 +98,8 @@ fn main() -> ExitCode {
         Some("app") => report(app(rest)),
         Some("mcp") => report(mcp(rest)),
         Some("links") => {
-            use add_deck_engine::links::{APP_PAGE, DISCORD, GITHUB, WEBSITE};
-            outln!("Discord   {DISCORD}\nWebsite   {WEBSITE}\nApp page  {APP_PAGE}\nGitHub    {GITHUB}");
+            use add_deck_engine::links::{APP_PAGE, GITHUB, ISSUES};
+            outln!("App page  {APP_PAGE}\nGitHub    {GITHUB}\nIssues    {ISSUES}");
             ExitCode::SUCCESS
         }
         Some(other) => unknown(other),
@@ -123,7 +123,7 @@ fn unknown(sub: &str) -> ExitCode {
 
 fn usage() -> ExitCode {
     eprintln!("{}", help::overview());
-    eprintln!("\nCommunity: {}  ·  {}", add_deck_engine::links::DISCORD, add_deck_engine::links::APP_PAGE);
+    eprintln!("\nProject: {}", add_deck_engine::links::APP_PAGE);
     ExitCode::FAILURE
 }
 

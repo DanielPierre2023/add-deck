@@ -52,8 +52,8 @@ fn main() {
     res.set_icon(build_channel::windows_icon_path(nightly))
         .set("ProductName", if nightly { "ADD Deck Nightly" } else { "ADD Deck" })
         .set("FileDescription", if nightly { "ADD Deck Nightly presentations" } else { "ADD Deck presentations" })
-        .set("CompanyName", "Learning Machines LLC")
-        .set("LegalCopyright", "Copyright (c) the ADD Deck authors. MIT OR Apache-2.0.")
+        .set("CompanyName", "ADD Individual Solutions Ltd")
+        .set("LegalCopyright", "Copyright (c) 2026 ADD Individual Solutions Ltd and the DeckCraft contributors. MIT OR Apache-2.0.")
         .set("OriginalFilename", "add-deck.exe")
         .set("InternalName", "add-deck");
     if nightly {

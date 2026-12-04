@@ -163,11 +163,10 @@ impl Server {
                     "capabilities": {"tools": {}, "resources": {}},
                     "serverInfo": {"name": "add-deck", "title": "ADD Deck", "version": env!("CARGO_PKG_VERSION"), "websiteUrl": add_deck_engine::links::APP_PAGE},
                     "instructions": format!(
-                        "{INSTRUCTIONS} Backend: {}. Community: {} (Discord), {} (app page), {} (source). The `app.links` command returns these links.",
+                        "{INSTRUCTIONS} Backend: {}. Project: {} (source), {} (issues). The `app.links` command returns these links.",
                         self.backend.describe(),
-                        add_deck_engine::links::DISCORD,
-                        add_deck_engine::links::APP_PAGE,
-                        add_deck_engine::links::GITHUB
+                        add_deck_engine::links::GITHUB,
+                        add_deck_engine::links::ISSUES
                     ),
                 }))
             }

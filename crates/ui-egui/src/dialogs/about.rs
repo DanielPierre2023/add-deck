@@ -25,12 +25,12 @@ pub fn about(_app: &mut SlideApp, ui: &mut Ui) {
         ui.add_space(6.0);
         ui.label("Presentations and slide shows, rebuilt from scratch in pure Rust.");
         ui.label("An open-source, clean-room project. Not affiliated with Microsoft.");
+        ui.label("ADD Individual Solutions Ltd's version of DeckCraft by the ArtCraft team.");
         ui.add_space(6.0);
-        ui.hyperlink_to("Join our community on Discord", add_deck_engine::links::DISCORD);
         ui.hyperlink_to("https://github.com/DanielPierre2023/add-deck", add_deck_engine::links::APP_PAGE);
-        ui.hyperlink_to("Source on GitHub", add_deck_engine::links::GITHUB);
+        ui.hyperlink_to("Report a problem", add_deck_engine::links::ISSUES);
         ui.add_space(6.0);
-        ui.label(egui::RichText::new("MIT OR Apache-2.0 · © 2026 ArtCraft Team and the DeckCraft contributors").size(11.0).color(t.text_faint));
+        ui.label(egui::RichText::new("MIT OR Apache-2.0 · © 2026 ArtCraft Team and the DeckCraft contributors · Modifications © 2026 ADD Individual Solutions Ltd").size(11.0).color(t.text_faint));
     });
 }
 

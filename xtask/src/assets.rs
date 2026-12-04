@@ -12,7 +12,7 @@ const ASSET_EXT: &[&str] = &[
     "woff2", "ase", "indd", "idml", "aco", "abr", "add-deck", "pptx", "potx", "ppsx", "thmx", "mp4", "mov", "webm", "wav", "mp3", "m4a", "ogg",
     "flac",
 ];
-const ASSET_DIRS: &[&str] = &["assets/", "docs/images/", "docs/brand/", "examples/"];
+const ASSET_DIRS: &[&str] = &["assets/", "docs/images/", "examples/"];
 
 pub fn is_asset(path: &str) -> bool {
     let ext = Path::new(path).extension().and_then(std::ffi::OsStr::to_str).map(str::to_ascii_lowercase).unwrap_or_default();

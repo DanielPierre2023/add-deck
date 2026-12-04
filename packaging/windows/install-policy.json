@@ -1,7 +1,7 @@
 {
   "id": "add-deck",
   "name": "ADD Deck",
-  "upgradeCode": "6F9C69E7-7825-40D2-BF26-C274DA676425",
+  "upgradeCode": "724DCE65-9AA4-48B3-B6A9-ED5FB2EFF509",
   "sources": [
     "add-deck.wxs"
   ],

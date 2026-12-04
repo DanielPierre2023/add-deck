@@ -3,8 +3,8 @@
   <?ifndef HasCraftFontLicences ?>
   <?define HasCraftFontLicences=0 ?>
   <?endif?>
-  <Package Name="ADD Deck" Manufacturer="Learning Machines LLC" Version="$(var.Version)" UpgradeCode="6F9C69E7-7825-40D2-BF26-C274DA676425" Scope="perUserOrMachine" Compressed="yes" Language="1033">
-    <SummaryInformation Description="ADD Deck presentations and slide shows" Manufacturer="Learning Machines LLC" />
+  <Package Name="ADD Deck" Manufacturer="ADD Individual Solutions Ltd" Version="$(var.Version)" UpgradeCode="724DCE65-9AA4-48B3-B6A9-ED5FB2EFF509" Scope="perUserOrMachine" Compressed="yes" Language="1033">
+    <SummaryInformation Description="ADD Deck presentations and slide shows" Manufacturer="ADD Individual Solutions Ltd" />
     <?include $(sys.SOURCEFILEDIR)install-policy.wxi?>
     <!-- Same-version upgrades let successive pre-releases of one X.Y.Z replace each other
          (MSI versions are numeric, so 1.2.3-rc.1 and 1.2.3-rc.2 are both 1.2.3). -->
@@ -18,7 +18,7 @@
     <Property Id="ARPHELPLINK" Value="https://discord.gg/artcraft" />
 
     <StandardDirectory Id="ProgramFiles6432Folder">
-      <Directory Id="CraftSuiteFolder" Name="ArtCraft">
+      <Directory Id="CraftSuiteFolder" Name="ADD">
         <Directory Id="INSTALLFOLDER" Name="ADD Deck" />
       </Directory>
     </StandardDirectory>
@@ -44,7 +44,7 @@
     </ComponentGroup>
     <?endif?>
     <ComponentGroup Id="AddDeckFiles" Directory="INSTALLFOLDER">
-      <Component Id="AddDeckApp" Guid="D87EA444-41A4-4C19-922E-66D1A29461FF">
+      <Component Id="AddDeckApp" Guid="A36067F9-DE37-498B-82D8-66DE244E329D">
         <File Id="AddDeckNotice" Source="$(var.BinDir)\NOTICE" KeyPath="no" />
         <File Id="AddDeckExe" Source="$(var.BinDir)\add-deck.exe" KeyPath="yes">
           <!-- No Icon here, so the shortcut shows the icon embedded in add-deck.exe (build.rs). An
